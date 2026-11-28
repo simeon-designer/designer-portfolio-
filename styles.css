@@ -213,3 +213,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal,.js .line.reveal>span{opacity:1;transform:none}
 }
+
+/* GamerHeadlines showcase */
+.gh{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:center;margin-top:120px}
+.gh__info{display:flex;flex-direction:column;gap:16px}
+.gh__info h3{font:700 clamp(32px,3.4vw,48px)/1 var(--display);letter-spacing:-.04em}
+.gh__info p{color:var(--mute);font-size:17px}
+.gh__info ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.gh__info li{padding-top:10px;border-top:1px solid var(--line)}
+.gh__tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.gh__tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;font-weight:600;color:var(--mute);transition:background-color .2s,color .2s,border-color .2s}
+.gh__tabs button:hover{color:var(--fg);border-color:var(--fg)}
+.gh__tabs button.is-active{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.gh__stage{display:flex;justify-content:center;min-width:0}
+.gh__browser{width:100%;transform:none}
+.gh__browser:hover{transform:none}
+.gh__scroll{height:min(620px,70vh);overflow-y:auto;overscroll-behavior:contain;background:#090e11}
+.gh__scroll img{width:100%;height:auto;cursor:default}
+.phone{width:min(320px,100%);border:10px solid #1b1b26;border-radius:42px;background:#090e11;box-shadow:0 40px 100px -30px rgba(123,92,255,.5);overflow:hidden}
+.phone[hidden]{display:none}
+.phone__screen{height:min(640px,72vh);overflow-y:auto;overscroll-behavior:contain}
+.phone__screen img{width:100%;height:auto}
+.gh__browser[hidden]{display:none}
+@media (max-width:1000px){.gh{grid-template-columns:1fr;gap:32px;margin-top:80px}}

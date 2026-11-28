@@ -63,3 +63,21 @@
   const cp = document.getElementById('copy'), mail = document.querySelector('.contact__mail').textContent.replace('↗', '').trim();
   cp.addEventListener('click', () => navigator.clipboard.writeText(mail).then(() => { cp.textContent = 'Copied ✓'; setTimeout(() => cp.textContent = 'Copy email', 1800); }, () => { cp.textContent = mail; }));
 })();
+
+// GamerHeadlines screens
+(() => {
+  const gh = document.getElementById('gh'); if (!gh) return;
+  const tabs = [...gh.querySelectorAll('.gh__tabs button')];
+  const br = document.getElementById('gh-browser'), ph = document.getElementById('gh-phone');
+  const img = document.getElementById('gh-img'), url = document.getElementById('gh-url'), sc = gh.querySelector('.gh__scroll');
+  const names = { home: 'front page', reviews: 'reviews', gamedb: 'game database', gta6: 'GTA 6 hub' };
+  const dims = { home: [1440, 4200], reviews: [1440, 3173], gamedb: [1440, 3316], gta6: [1440, 3240] };
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
+    const s = b.dataset.s;
+    if (s === 'mobile') { br.hidden = true; ph.hidden = false; ph.querySelector('.phone__screen').scrollTop = 0; return; }
+    ph.hidden = true; br.hidden = false;
+    img.src = `assets/gh/${s}.jpg`; img.width = dims[s][0]; img.height = dims[s][1];
+    img.alt = `GamerHeadlines ${names[s]} design`; url.textContent = `gamerheadlines — ${names[s]}`; sc.scrollTop = 0;
+  }));
+})();
