@@ -81,3 +81,19 @@
     img.alt = `GamerHeadlines ${names[s]} design`; url.textContent = `gamerheadlines — ${names[s]}`; sc.scrollTop = 0;
   }));
 })();
+
+// RapidBit screens
+(() => {
+  const rb = document.getElementById('rb'); if (!rb) return;
+  const tabs = [...rb.querySelectorAll('.gh__tabs button')];
+  const br = document.getElementById('rb-browser'), ph = document.getElementById('rb-phone');
+  const img = document.getElementById('rb-img'), url = document.getElementById('rb-url');
+  const names = { newsfeed: 'newsfeed', heatmap: 'market heatmap', liquidations: 'liquidations', screener: 'density screener', rektwall: 'rekt wall', monthly: 'monthly performance', wallet: 'wallet' };
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => { const on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
+    const s = b.dataset.s;
+    if (s === 'mobile') { br.hidden = true; ph.hidden = false; return; }
+    ph.hidden = true; br.hidden = false;
+    img.src = `assets/rb/${s}.jpg`; img.alt = `RapidBit ${names[s]} design`; url.textContent = `rapidbit — ${names[s]}`;
+  }));
+})();
